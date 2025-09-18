@@ -13,24 +13,26 @@ function EmpleadoManager() {
   const [editar, setEditar] = useState(false);
   const [empleadosList, setEmpleados] = useState([]);
 
-  const add = () => {
-    Axios.post("http://localhost:3001/create", {
-      nombre,
-      edad,
-      pais,
-      cargo,
-      anios
-    }).then(() => {
+ const add =()=>{
+   Axios.post("http://localhost:3001/create",{
+      nombre:nombre,
+      edad:edad,
+      pais:pais,
+      cargo:cargo,
+      anios:anios
+     } ).then(()=>{
       getEmpleados();
-      limpiarCampos();
-      Swal.fire({
-        title: "<strong>Registro Exitoso</strong>",
-        html: "<i>El empleado " + nombre + " fue registrado con éxito</i>",
+       limpiarCampos();
+       Swal.fire({
+        title:"<strong>Registro Exitos</strong>",
+        html:"<i>El empleado "+nombre +"</strong> fue registrado con exito</i>",
         icon: 'success',
-        timer: 3000
-      });
-    });
-  };
+        timer:3000
+       })
+
+    //  alert("empleado registrado");
+     });
+  }
 
   const update = () => {
     Axios.put("http://localhost:3001/update", {
@@ -117,11 +119,53 @@ function EmpleadoManager() {
     <div className="container">
       <div className="card text-center">
         <div className="card-header">GESTIÓN DE EMPLEADOS</div>
-        <div className="card-body">
-          {/* Inputs */}
-          {/* ... */}
-          {/* Copia los inputs como los tenías, omito por brevedad */}
+      <div className="card-body">
+        <div className="input-group mb-3">
+          <span className ="input-group-text" id="basic-addon1">Nombre:</span >
+          <input type ="text" 
+          onChange= {(event)=>{
+        setNombre(event.target.value);
+     } } 
+      className="form-control" value={nombre} placeholder="Ingrese un nombre" aria-label="Username" aria-describedby="basic-addon1"></input>
         </div>
+        
+      <div className="input-group mb-3">
+          <span className ="input-group-text" id="basic-addon1">Edad:</span >
+          <input type ="number" value={edad}
+          onChange= {(event)=>{
+        setEdad(event.target.value);
+}} 
+      className="form-control" placeholder="Ingrese un edad" aria-label="Username" aria-describedby="basic-addon1"></input>
+        </div>
+
+      <div className="input-group mb-3">
+          <span className ="input-group-text" id="basic-addon1">Pais:</span >
+          <input type ="text" value={pais}
+           onChange= {(event)=>{
+        setPais(event.target.value);
+      }}
+      className="form-control" placeholder="Ingrese un Pais" aria-label="Username" aria-describedby="basic-addon1"></input>
+        </div>
+
+       <div className="input-group mb-3">
+          <span className ="input-group-text" id="basic-addon1">Cargo:</span >
+          <input type ="text" value={cargo}
+          onChange= {(event)=>{
+        setCargo(event.target.value);
+}} 
+      className="form-control" placeholder="Ingrese un Cargo" aria-label="Username" aria-describedby="basic-addon1"></input>
+        </div>
+
+      <div className="input-group mb-3">
+          <span className ="input-group-text" id="basic-addon1">Anios de experiencia:</span >
+          <input type ="number" value={anios}
+         onChange= {(event)=>{
+        setAnios(event.target.value);
+      }} 
+      className="form-control" placeholder="Ingrese Anios" aria-label="Username" aria-describedby="basic-addon1"></input>
+        </div>
+
+      </div>
         <div className="card-footer text-muted">
           {editar ? (
             <>
